@@ -255,9 +255,10 @@ dropdown search bar by default */
   display: block;
 }
 
-/* Hide search dropdown in right nav mobile dropdown */
-#nav-right-search-container .aa-Panel {
-  display: none;
+/* Show search dropdown in right nav mobile dropdown when there are results */
+#nav-right-search-container .aa-Panel:has(.aa-Item),
+#nav-right-search-container .aa-Panel:has(.aa-SourceNoResults) {
+  display: block;
 }
 
 @media (min-width: 980px) {
@@ -286,5 +287,79 @@ dropdown search bar by default */
   .fcc-search-container .aa-Panel .aa-List {
     max-width: 100%;
     width: 100%;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .fcc-search-container .aa-Form,
+  .aa-Input {
+    background-color: var(--gray85);
+  }
+
+  .aa-InputWrapperPrefix,
+  .aa-InputWrapperSuffix {
+    background-color: var(--gray85);
+  }
+
+  .aa-SubmitButton,
+  .aa-ClearButton {
+    background-color: var(--gray85);
+  }
+
+  .aa-SubmitIcon path,
+  .aa-ClearIcon path {
+    fill: var(--gray10);
+  }
+
+  .aa-Input::-webkit-input-placeholder,
+  .aa-Input::-moz-placeholder,
+  .aa-Input:-ms-input-placeholder {
+    color: var(--gray45);
+  }
+
+  .aa-Form button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .aa-Input,
+  .aa-Panel {
+    background-color: var(--gray85);
+    color: var(--gray10);
+  }
+
+  .aa-Panel .aa-List {
+    background: var(--gray85);
+    color: var(--gray10);
+  }
+
+  .aa-Panel .aa-ItemLink {
+    color: var(--gray10);
+  }
+
+  .aa-Panel .aa-List .aa-Item {
+    border-bottom-color: var(--gray75);
+  }
+
+  .aa-Panel .aa-List .aa-Item:first-of-type,
+  .aa-Panel .aa-SourceNoResults {
+    border-top-color: var(--gray75);
+  }
+
+  .aa-Panel .aa-List .aa-Item[aria-selected='true'] {
+    background-color: var(--gray75);
+  }
+
+  .aa-SourceFooter:hover {
+    background-color: var(--gray75);
+  }
+
+  .aa-Panel .aa-SourceFooter {
+    border-top-color: var(--gray10);
+  }
+
+  .fcc-search-container mark,
+  .fcc-search-container a:hover {
+    color: var(--gray05);
   }
 }
