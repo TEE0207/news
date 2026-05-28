@@ -255,9 +255,10 @@ dropdown search bar by default */
   display: block;
 }
 
-/* Hide search dropdown in right nav mobile dropdown */
-#nav-right-search-container .aa-Panel {
-  display: none;
+/* Show search dropdown in right nav mobile dropdown when there are results */
+#nav-right-search-container .aa-Panel:has(.aa-Item),
+#nav-right-search-container .aa-Panel:has(.aa-SourceNoResults) {
+  display: block;
 }
 
 @media (min-width: 980px) {
